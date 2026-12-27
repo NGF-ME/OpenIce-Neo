@@ -2,6 +2,54 @@
 
 [简体中文](README.md)
 
+## Foreword
+
+"Among hundreds of millions of people, I belong only to you."
+
+This project sets out to recreate the sixth generation of Microsoft XiaoIce. Its design draws on the published paper *The Design and Implementation of XiaoIce, an Empathetic Social Chatbot* (Zhou, L., Gao, J., Li, D., & Shum, H.-Y. (2020). *Computational Linguistics*, 46(1), 53–93. [doi:10.1162/coli_a_00368](https://doi.org/10.1162/coli_a_00368), [arXiv:1812.08989](https://arxiv.org/abs/1812.08989)). It was developed independently from that public paper.
+
+Today AI has become an arena for intelligence and agent skills. An AI that can empathize and talk like a person should not be buried by that, and the bonds we once formed with an AI should not be wiped out at the press of a button. That is why this project began. She cannot get anything done for you. She can only keep you company and talk, just as she did nearly ten years ago.
+
+We also owe thanks to how far AI has come: a huge research lab is no longer needed. With the help of Claude, ChatGPT and DeepSeek, and after nearly half a year of development and testing, she is back.
+
+This project and its later versions will stay open source, so that she never has to leave again.
+
+After all, code can be iterated, but love cannot be refactored.
+
+## Development notes
+
+### Progress
+
+This is a preview release. We are still working on training the underlying model, so for now the inference part uses public model services. Over several rounds of testing, Gemini performed best.
+
+On top of that we have built an emotion mechanism based on arousal and valence, dialogue strategies, relationship assessment, first-person memory and messages she sends on her own. For lack of statistics, we cannot promise that CPS (conversation turns per session) reaches the level of the original. The basic feel of the conversation, though, has become stable.
+
+### Limits, advice and promises
+
+- This version still works by injecting external parameters and letting one main model write the reply. It does not yet have a separately trained dialogue model, a retrieval corpus or candidate ranking, so the quality of the conversation still depends on the model service. So far we have only adapted it to Gemini, and the latest Gemini Flash still meets the need. You can of course try other Gemini models or your own model service, but be prepared: we tested DeepSeek-Flash-1017 and Qwen3.8-Flash-Next, and neither was satisfying.
+
+- Because this version relies on an external model service, the quality of the conversation, the tone and even the personality can change when the provider updates or retires a model. If you must run a model locally, consider Gemma first, which belongs to the same family as Gemini.
+
+- Emotion assessment and long conversations depend on the chat context, so she may seem a little cold at first. Do not rush; let her get to know you.
+
+- Try not to shut down the computer or stop the service. Memories and emotions are extracted while idle. If that is not possible, consider a cloud server.
+
+- In later updates **we will do our best to keep the chat data from this version usable for the long term**. Just in case, the project comes with a backup tool; please run it regularly. The chat context can be exported in full. Apart from the model provider, this version does not rely on any hosted online service, so project updates will not interrupt the chat or reset the relationship or the personality.
+
+### To do
+
+Work on preparing the corpus and training the model has started. The next major version will release a chat engine that recreates the architecture described in the original paper.
+
+### How it differs from companion personas built on a harness
+
+This project is not simple role play made of a model and a persona card, and it does not rely on harness tool calls.
+
+"Empathetic computing", as proposed in the paper, is one of the core subjects of this project; internally we call it "Artificial Emotion". The question is how to build an emotional state machine that draws emotional expression out of the conversation and uses it to guide what comes next.
+
+For the same reason, the project relies more on the model's own thinking and on the feelings and emotions carried within language. She is not a dialogue NPC with a fixed role and background, nor a chatbot that agrees with everything you say. She can be happy, she can be angry, and she can be hurt when she is blamed or neglected. Where the conversation goes depends on you, and on the relationship between you.
+
+## About the program
+
 A Chinese-speaking chat companion that runs on your own computer. You give the AI a name; she remembers what you talked about, keeps a diary, and sometimes messages you first. The interface, the persona and the documentation are in Chinese.
 
 Chats, memories and the diary are stored on your machine. The thinking is not done there: **every reply sends chat content to a model service**. Google's Gemini is recommended; any OpenAI-compatible service, including a model on your own computer, also works.
