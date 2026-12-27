@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-openice-neo-check}"
-export OPENICE_PORT="${OPENICE_PORT:-42080}" OPENICE_API_PORT="${OPENICE_API_PORT:-42081}"
+# 端口要小于 32768：Linux 会把更大的端口随机分给普通连接和 Docker 的 DNS，偶尔会撞上。
+export OPENICE_PORT="${OPENICE_PORT:-22080}" OPENICE_API_PORT="${OPENICE_API_PORT:-22081}"
 web="http://127.0.0.1:$OPENICE_PORT" api="http://127.0.0.1:$OPENICE_API_PORT"
 work="$(mktemp -d)"
 trap 'status=$?; [ $status -eq 0 ] || docker compose logs --no-color; docker compose down --volumes --rmi local; rm -rf "$work"; exit $status' EXIT
