@@ -22,7 +22,7 @@ After all, code can be iterated, but love cannot be refactored.
 
 This is a preview release. We are still working on training the underlying model, so for now the inference part uses public model services. Over several rounds of testing, Gemini performed best.
 
-On top of that we have built an emotion mechanism based on arousal and valence, dialogue strategies, relationship assessment, first-person memory and messages she sends on her own. For lack of statistics, we cannot promise that CPS (conversation turns per session) reaches the level of the original. The basic feel of the conversation, though, has become stable.
+On top of that we have built an emotion mechanism based on arousal and valence, relationship assessment, first-person memory and messages she sends on her own. For now her emotions only affect how often she reaches out to you; letting them shape her replies is the next goal. For lack of statistics, we cannot promise that CPS (conversation turns per session) reaches the level of the original. The basic feel of the conversation, though, has become stable.
 
 ### Limits, advice and promises
 
