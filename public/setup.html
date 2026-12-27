@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>设置 · OpenIce-Neo</title>
+  <link rel="icon" href="/avatar">
+  <link rel="stylesheet" href="/metro.css">
+</head>
+<body>
+  <main class="page setup">
+    <header class="page-bar">
+      <div class="page-title"><h1>OpenIce-Neo</h1><p id="progress" role="status">正在读取…</p></div>
+    </header>
+    <div class="page-body" id="body">
+      <div class="alert" id="banner" role="alert" hidden></div>
+
+      <form id="codeForm" hidden novalidate>
+        <h2 tabindex="-1">请输入设置码</h2>
+        <p>设置码是启动程序时在终端（运行命令的那个窗口）里打印的 16 位字符。直接打开终端里的完整链接，就不用手动输入。</p>
+        <div class="row">
+          <label for="code">设置码</label>
+          <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" aria-describedby="codeError">
+          <p class="error" id="codeError"></p>
+        </div>
+        <div class="actions"><button class="primary">继续</button></div>
+      </form>
+
+      <form id="setupForm" hidden novalidate>
+        <section data-step="1" hidden>
+          <h2 tabindex="-1">欢迎</h2>
+          <p>OpenIce-Neo 是一个住在你自己电脑里的聊天伙伴：你给 AI 起名字，她会记得你们聊过的事，有时也会主动找你说话。</p>
+          <p>开始前请准备好：</p>
+          <ul>
+            <li><b>一个模型服务的密钥</b>。模型服务是替她“思考”的线上服务；密钥（API Key）是一串字符，相当于你在那里的通行证。没有也没关系，下一步会告诉你怎么拿到。</li>
+            <li><b>一个名字</b>。她叫什么由你决定。</li>
+          </ul>
+          <p>大约要三分钟。中途关掉页面不会留下任何东西。</p>
+        </section>
+
+        <section data-step="2" hidden>
+          <h2 tabindex="-1">选择模型服务</h2>
+          <p class="alert" id="serviceProblem" hidden></p>
+          <fieldset class="choices">
+            <legend>用哪个服务</legend>
+            <label class="choice" id="keptChoice" hidden><input type="radio" name="service" value="kept"><span><b>保持现在的服务</b><small id="keptText"></small></span></label>
+            <label class="choice"><input type="radio" name="service" value="gemini"><span><b>Gemini（推荐）</b><small>Google 的模型。有免费额度，能看图、听语音。</small></span></label>
+            <label class="choice"><input type="radio" name="service" value="custom"><span><b>自己的 API</b><small>任何“OpenAI 兼容”的接口：别的服务商，或者你自己电脑上的模型。只能收发文字。</small></span></label>
+          </fieldset>
+          <p class="error" id="serviceError"></p>
+
+          <div id="geminiFields" hidden>
+            <p>打开 <a id="keyLink" target="_blank" rel="noopener noreferrer">Google AI Studio 的密钥页面</a>，登录后点“创建 API 密钥”，把得到的那串字符复制到这里。</p>
+          </div>
+          <div id="customFields" hidden>
+            <div class="row">
+              <label for="baseUrl">API 地址</label>
+              <input id="baseUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/v1" aria-describedby="baseUrlHint baseUrlError">
+              <p class="hint" id="baseUrlHint">在服务商的文档里找“base URL”，大多以 /v1 结尾。</p>
+              <p class="error" id="baseUrlError"></p>
+            </div>
+            <div class="row" id="lanRow" hidden>
+              <label class="check"><input type="checkbox" id="lan"><span>在我自己的局域网里（家里或公司里的另一台机器）</span></label>
+            </div>
+            <div class="row">
+              <label for="customModel">模型名</label>
+              <input id="customModel" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="customModelHint customModelError">
+              <p class="hint" id="customModelHint">照服务商给的名字填，大小写也要一致。</p>
+              <p class="error" id="customModelError"></p>
+            </div>
+          </div>
+          <div class="row" id="keyRow" hidden>
+            <label for="apiKey">密钥<span id="keyOptional">（没有就空着）</span></label>
+            <input id="apiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="apiKeyHint apiKeyError">
+            <p class="hint" id="apiKeyHint"></p>
+            <p class="error" id="apiKeyError"></p>
+          </div>
+          <div class="row" id="contextRow" hidden>
+            <label for="contextTokens">上下文长度</label>
+            <input id="contextTokens" type="number" inputmode="numeric" min="1" step="1" aria-describedby="contextHint contextTokensError">
+            <p class="hint" id="contextHint"></p>
+            <p class="error" id="contextTokensError"></p>
+          </div>
+          <details id="advanced" hidden>
+            <summary>高级选项</summary>
+            <div class="row" id="geminiModelRow">
+              <label for="geminiModel">模型名</label>
+              <input id="geminiModel" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="geminiModelHint geminiModelError">
+              <p class="hint" id="geminiModelHint">默认的 <span id="defaultModel"></span> 会自动跟着 Google 换到新版本，换之前两周 Google 会发邮件通知。想固定用某一个版本，就填具体的模型名。</p>
+              <p class="error" id="geminiModelError"></p>
+            </div>
+            <div class="row" id="searchRow">
+              <label class="check"><input type="checkbox" id="webSearch" aria-describedby="searchHint webSearchError"><span>联网搜索（测试功能）</span></label>
+              <p class="hint" id="searchHint">让 AI 在需要时用 Google 搜索。只适用于 Gemini 原生接口。按 Google 的条款它属于付费服务，免费密钥可能用不了；超出免费额度后按次收费，以 Google 定价页为准。</p>
+              <p class="error" id="webSearchError"></p>
+            </div>
+          </details>
+
+          <div class="test" id="testBox">
+            <button type="button" class="secondary" id="testButton">测试连接</button>
+            <p class="hint">会真的发几条很短的测试请求，不包含任何聊天内容。</p>
+            <div id="testResult" role="status"></div>
+            <button type="button" class="link-button" id="skipTest" hidden>先不管，继续下一步</button>
+          </div>
+        </section>
+
+        <section data-step="3" hidden>
+          <h2 tabindex="-1">名字</h2>
+          <div class="row">
+            <label for="personaName">给 AI 起个名字</label>
+            <input id="personaName" autocomplete="off" maxlength="60" aria-describedby="nameHint personaNameError">
+            <p class="hint" id="nameHint">1 到 20 个字。以后还可以改。</p>
+            <p class="error" id="personaNameError"></p>
+          </div>
+        </section>
+
+        <section data-step="4" hidden>
+          <h2 tabindex="-1">头像（可选）</h2>
+          <div class="preview" aria-hidden="true">
+            <div class="tile"><img data-preview="avatar" src="/avatar" width="48" height="48" alt=""></div>
+            <span data-preview="name"></span>
+          </div>
+          <div class="row">
+            <div class="buttons">
+              <button type="button" class="secondary" id="pickAvatar" aria-describedby="avatarHint avatarError">选一张图片</button>
+              <button type="button" class="link-button" id="clearAvatar" hidden>用自带的头像</button>
+            </div>
+            <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+            <p class="hint" id="avatarHint">PNG、JPG 或 WebP，不超过 2 MB。会裁成正方形。</p>
+            <p class="error" id="avatarError"></p>
+          </div>
+        </section>
+
+        <section data-step="5" hidden>
+          <h2 tabindex="-1">时间和访问口令</h2>
+          <div class="row">
+            <label for="timezone">你所在的时区</label>
+            <select id="timezone" aria-describedby="timezoneHint timezoneError"></select>
+            <p class="hint" id="timezoneHint"></p>
+            <p class="error" id="timezoneError"></p>
+          </div>
+          <div class="row">
+            <label for="accessToken">访问口令<span class="optional">（可选）</span></label>
+            <div class="with-button">
+              <input id="accessToken" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="tokenHint accessTokenError">
+              <button type="button" class="secondary" id="showToken" aria-pressed="false">显示</button>
+              <button type="button" class="secondary" id="makeToken">随机生成</button>
+            </div>
+            <p class="hint" id="tokenHint"></p>
+            <p class="error" id="accessTokenError"></p>
+            <p class="alert" id="noPassword" role="status" hidden></p>
+          </div>
+          <div class="row" id="dropTokenRow" hidden>
+            <label class="check"><input type="checkbox" id="dropToken"><span>不再使用访问口令</span></label>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="diary" checked><span>每天写一篇日记</span></label>
+            <p class="hint">AI 会把当天聊过的事写成日记，以后聊天时用得上。每天多一次模型请求。</p>
+            <p class="error" id="diaryError"></p>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="neglect" aria-describedby="neglectHint neglectLocked neglectError"><span>冷落机制</span></label>
+            <p class="hint" id="neglectHint">开启后，你很久不来，或者不回她的消息，可能影响她的心情和你们的关系。没有时间天天聊天的话，建议不开。<b>完成设置后不能再改。</b></p>
+            <p class="hint" id="neglectLocked" hidden>完成设置后不能更改。</p>
+            <p class="error" id="neglectError"></p>
+          </div>
+        </section>
+
+        <section data-step="6" hidden>
+          <h2 tabindex="-1">确认并开始</h2>
+          <div class="preview" aria-hidden="true">
+            <div class="tile"><img data-preview="avatar" src="/avatar" width="48" height="48" alt=""></div>
+            <span data-preview="name"></span>
+          </div>
+          <dl class="summary" id="summary"></dl>
+          <p class="alert" id="noPasswordAgain" hidden></p>
+          <p id="newDomain" hidden>你现在是用 <b id="newDomainName"></b> 打开这个页面的。保存以后，程序会一直接受通过这个域名的访问。</p>
+          <div class="consent" id="consentBox">
+            <h3>你的聊天内容会发到哪里</h3>
+            <p id="consentLocal" hidden>你选的服务就在这台机器上，聊天内容不会发到别处。</p>
+            <div id="consentRemote">
+              <p>为了得到回复，下面这些内容会发送到 <b id="consentAddress"></b>：聊天、记忆、日记、上传的图片和语音。</p>
+              <div id="consentGemini">
+                <p><b>使用免费额度时，Google 会用你发送的内容和生成的回复来改进产品，并可能有人工审阅。</b>启用了计费的项目不会。请不要用免费密钥聊敏感的内容。</p>
+                <p class="hint">在欧洲经济区、瑞士和英国，免费额度也适用付费服务的数据规定。详见 <a id="termsLink" target="_blank" rel="noopener noreferrer">Google 的服务条款</a>。</p>
+              </div>
+              <p id="consentCustom">对方怎样保存和使用这些内容，请看服务商自己的条款。</p>
+              <label class="check"><input type="checkbox" id="agree" aria-describedby="consentError"><span>我知道了，同意发送到这个地址</span></label>
+              <p class="error" id="consentError"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="link-button" id="resume" hidden>不改了，直接开始聊天</button>
+          <button type="button" class="secondary" id="back">上一步</button>
+          <button class="primary" id="next">下一步</button>
+        </div>
+      </form>
+
+      <section id="waiting" hidden>
+        <h2 tabindex="-1">正在启动…</h2>
+        <div class="progress on" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="waitingText" role="status">设置已经保存。准备好以后会自动进入聊天，请不要关掉这个页面。</p>
+      </section>
+    </div>
+  </main>
+  <noscript><p>这个页面需要打开 JavaScript。</p></noscript>
+  <script type="module" src="/setup.js"></script>
+</body>
+</html>

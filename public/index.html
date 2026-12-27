@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <title>OpenIce-Neo</title>
+  <link rel="icon" href="/avatar">
+  <link rel="stylesheet" href="/metro.css">
+</head>
+<body>
+  <main class="chat">
+    <header class="chat-bar">
+      <div class="tile" aria-hidden="true"><img src="/avatar" width="48" height="48" alt=""></div>
+      <div class="who">
+        <h1 data-name="{name}">OpenIce-Neo</h1>
+        <p class="status" id="status" role="status">连接中</p>
+      </div>
+      <div class="more">
+        <button type="button" class="icon-button" id="menuButton" aria-label="更多" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2.5 8.5h3v3h-3zM8.5 8.5h3v3h-3zM14.5 8.5h3v3h-3z"/></svg>
+        </button>
+        <nav class="flyout" id="menu" aria-label="更多" hidden>
+          <a href="/history.html">聊天记录</a>
+          <a href="/memory.html">记忆</a>
+          <a href="/forgotten-memory.html">已删除的记忆</a>
+          <hr>
+          <button type="button" id="clearChat">清空对话框</button>
+          <p class="flyout-note" id="model"></p>
+        </nav>
+      </div>
+    </header>
+    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="messages" id="messages" role="log" aria-live="polite" tabindex="0" aria-label="对话"></div>
+
+    <div class="restart" id="restartBar" hidden><button type="button" id="restart">重新开始</button></div>
+    <form class="composer" id="composer">
+      <button type="button" class="jump" id="jump" hidden>有新消息</button>
+      <div class="tray" id="tray" hidden>
+        <div class="cards" id="cards"></div>
+        <p class="tray-note" id="trayNote" role="status"></p>
+      </div>
+      <textarea id="input" rows="1" maxlength="8000" placeholder="说点什么…" aria-label="消息" autofocus></textarea>
+      <div class="attach" id="attach" hidden>
+        <button type="button" class="plus" id="plus" aria-label="添加图片或音频" aria-haspopup="menu" aria-expanded="false" aria-controls="attachMenu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z"/></svg>
+        </button>
+        <div class="flyout up" id="attachMenu" role="menu" aria-label="添加" hidden>
+          <button type="button" role="menuitem" id="pickImageItem">图片</button>
+          <button type="button" role="menuitem" id="pickAudioItem">文件（音频）</button>
+        </div>
+        <input type="file" id="pickImage" accept="image/*" multiple hidden>
+        <input type="file" id="pickAudio" accept="audio/*" hidden>
+      </div>
+      <button type="submit" class="send" id="send" aria-label="发送">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 3l16 7-16 7 2.2-7zm3.3 6.2h6.2v1.6H5.3l-1.1 3.5L14.3 10 4.2 5.7z"/></svg>
+      </button>
+    </form>
+  </main>
+
+  <dialog class="danger-dialog" id="restartDialog" aria-labelledby="restartTitle" aria-describedby="restartText">
+    <div class="danger-mark" aria-hidden="true">!</div>
+    <h3 id="restartTitle">重新开始</h3>
+    <p id="restartText"></p>
+    <p>想留底，请先备份：在程序所在的文件夹里运行 <code>node scripts/backup.mjs</code>。用 Docker 的做法见 docs/DEPLOY.md 的“备份和恢复”。</p>
+    <p class="error" id="restartError" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="dialog-cancel" type="button" id="cancelRestart">取消</button>
+      <button class="dialog-danger" type="button" id="confirmRestart">继续</button>
+    </div>
+  </dialog>
+  <dialog id="tokenDialog">
+    <form method="dialog" id="tokenForm">
+      <h3>这里有门禁</h3>
+      <p>输入服务器设置的访问口令。</p>
+      <input type="password" id="tokenInput" autocomplete="current-password" placeholder="访问口令" aria-label="访问口令">
+      <button value="ok">进去</button>
+    </form>
+  </dialog>
+  <dialog class="viewer" id="viewer" aria-label="大图"><img alt="大图"></dialog>
+  <script src="/page.js"></script>
+  <script src="/attachments.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

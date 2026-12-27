@@ -1,0 +1,16 @@
+{
+  "service": {
+    "type": "gemini",
+    "model": "gemini-flash-latest",
+    "api_key_file": "secrets/api-key"
+  },
+  "persona_name": "",
+  "timezone": "",
+  "consent": {
+    "send_chat_to": ""
+  },
+  "web_search": false,
+  "diary": true,
+  "neglect": false,
+  "avatar_file": null
+}

@@ -1,0 +1,32 @@
+# 用法见 docs/DEPLOY.md。常用的三个变量可以写在同目录的 .env 文件里：
+#   OPENICE_BIND      映射到哪个地址。默认 127.0.0.1，只有本机能访问；0.0.0.0 表示局域网也能访问
+#   OPENICE_PORT      网页端口，默认 3000
+#   OPENICE_API_PORT  API 端口，默认 3001
+name: openice-neo
+
+services:
+  openice:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 45s
+    environment:
+      # 容器内外用同一个端口号，这样日志里打印的设置链接可以直接打开。
+      OPENICE_PORT: ${OPENICE_PORT:-3000}
+      OPENICE_API_PORT: ${OPENICE_API_PORT:-3001}
+    ports:
+      - "${OPENICE_BIND:-127.0.0.1}:${OPENICE_PORT:-3000}:${OPENICE_PORT:-3000}"
+      - "${OPENICE_BIND:-127.0.0.1}:${OPENICE_API_PORT:-3001}:${OPENICE_API_PORT:-3001}"
+    volumes:
+      - data:/app/data
+      - secrets:/app/secrets
+    # 模型跑在这台电脑上时，容器用 host.docker.internal 找到它（Linux 需要这一行）。
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:
+  secrets:

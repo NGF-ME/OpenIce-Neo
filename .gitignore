@@ -1,0 +1,31 @@
+# 聊天数据、密钥和口令：永远不进 Git
+/data*/
+/secrets/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+api-key
+access-token
+.env
+.env.*
+
+# 备份
+/backup/
+/backups/
+/openice-backup*/
+*.backup
+*.bak
+
+# 自己填好的设置文件（示例在 examples/ 里）
+/setup*.json
+/compose.override.yaml
+
+# 本机杂物
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

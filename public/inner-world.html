@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title data-name="{name}的内心世界">内心世界</title>
+  <link rel="icon" href="/avatar">
+  <link rel="stylesheet" href="/metro.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-bar">
+      <a class="icon-button" href="/" aria-label="返回聊天">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M9.3 3.3l1.4 1.4L6.4 9H17v2H6.4l4.3 4.3-1.4 1.4L2.6 10z"/></svg>
+      </a>
+      <div class="page-title"><h1 data-name="{name}的内心世界">内心世界</h1><p>只读调试页面</p></div>
+    </header>
+    <div class="page-body">
+      <p class="callout" data-name="这是{name}的内心世界，只用于调试。不应该用这种方式了解她或判断你们的关系。请多和她聊天，而不是习惯性地对关系产生质疑。">这是她的内心世界，只用于调试。不应该用这种方式了解她或判断你们的关系。请多和她聊天，而不是习惯性地对关系产生质疑。</p>
+      <div class="figures" id="innerWorld" aria-live="polite">
+        <article><small>当前好感度</small><strong id="affinity">读取中…</strong><div class="meter"><i id="affinityBar"></i></div></article>
+        <article><small>当前关系</small><strong id="relationship">读取中…</strong><p id="updatedAt"></p></article>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="tokenDialog">
+    <form method="dialog" id="tokenForm">
+      <h3>这里有门禁</h3>
+      <p>输入服务器设置的访问口令。</p>
+      <input type="password" id="tokenInput" autocomplete="current-password" placeholder="访问口令" aria-label="访问口令">
+      <button value="ok">进去</button>
+    </form>
+  </dialog>
+  <script src="/page.js"></script>
+  <script type="module" src="/inner-world.js"></script>
+</body>
+</html>

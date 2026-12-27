@@ -1,0 +1,10 @@
+# 先全部排除，再放行镜像需要的文件。这样 data/、secrets/、.git 和 .env 不会进镜像。
+*
+!package.json
+!LICENSE
+!NOTICE
+!src
+!public
+!scripts
+!examples
+!docs/API.md
