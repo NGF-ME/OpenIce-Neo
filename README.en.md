@@ -24,6 +24,8 @@ This is a preview release. We are still working on training the underlying model
 
 On top of that we have built an emotion mechanism based on arousal and valence, relationship assessment, first-person memory and messages she sends on her own. For now her emotions only affect how often she reaches out to you; letting them shape her replies is the next goal. For lack of statistics, we cannot promise that CPS (conversation turns per session) reaches the level of the original. The basic feel of the conversation, though, has become stable.
 
+> **Correction (2026-12-31)**: the phrase "an emotion mechanism based on arousal and valence" above does not match the code. This version actually uses six moods (joy, anger, sadness, warmth, energy, fatigue) and four relationship values (affinity, trust, closeness, hurt), assessed by a model once a day and whenever the context window is renewed. Arousal and valence were only tried in a prototype and never built in.
+
 ### Limits, advice and promises
 
 - This version still works by injecting external parameters and letting one main model write the reply. It does not yet have a separately trained dialogue model, a retrieval corpus or candidate ranking, so the quality of the conversation still depends on the model service. So far we have only adapted it to Gemini, and the latest Gemini Flash still meets the need. You can of course try other Gemini models or your own model service, but be prepared: we tested DeepSeek-Flash-1017 and Qwen3.8-Flash-Next, and neither was satisfying.
